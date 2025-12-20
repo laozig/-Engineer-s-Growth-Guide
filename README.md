@@ -65,15 +65,15 @@
 ### 云计算与架构
 
 - [AWS云服务](docs/cloud/aws/README.md) - Amazon Web Services使用指南
-- [Azure平台应用](docs\cloud\README.md) - Microsoft Azure服务与解决方案
+- [Azure平台应用](docs\\cloud\\README.md) - Microsoft Azure服务与解决方案
 - [微服务架构](docs/cloud/microservices/README.md) - 微服务设计、实现、安全与监控
-- Serverless架构 [计划中] - 无服务器应用开发
-- DevOps实践指南 [计划中] - 开发与运维协作流程
+- [无服务器架构](docs/cloud/serverless/README.md) - 无服务器应用开发与最佳实践
+- [DevOps实践指南](docs/cloud/devops/README.md) - 开发与运维协作流程
 
 ### 大数据与人工智能
 
-- Hadoop生态系统 [计划中] - HDFS、MapReduce、Hive等
-- Spark数据处理 [计划中] - Spark框架与应用
+- [Hadoop生态系统](docs/ai/hadoop/README.md) ✅ 已完成 - HDFS、MapReduce、Hive等
+- [Spark数据处理](docs/ai/spark/README.md) ✅ 已完成 - Spark框架与应用
 - 机器学习基础 [计划中] - 机器学习算法与模型
 - 深度学习实战 [计划中] - 神经网络与深度学习应用
 - 数据可视化 [计划中] - 大数据可视化技术与工具

@@ -4,7 +4,11 @@
 
 ## 目前包含的内容
 
-- [Hadoop生态系统](hadoop/README.md) [计划中] - HDFS、MapReduce、Hive等
+- **Hadoop生态系统** - 详细的Hadoop技术文档
+  - [Hadoop概览](hadoop/README.md) - Hadoop生态系统的全面介绍
+  - [HDFS](hadoop/hdfs.md) - Hadoop分布式文件系统详解
+  - [MapReduce](hadoop/mapreduce.md) - 分布式计算框架原理与实践
+  - [Hive](hadoop/hive.md) - 数据仓库工具与SQL查询引擎
 - [Spark数据处理](spark/README.md) [计划中] - Spark框架与应用
 - [机器学习基础](machine-learning/README.md) [计划中] - 机器学习算法与模型
 - [深度学习实战](deep-learning/README.md) [计划中] - 神经网络与深度学习应用
