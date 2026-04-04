@@ -1,4 +1,10 @@
 {
+  "name": "readme",
+  "private": true,
+  "description": "工程师成长指南中文技术文档导航中心",
+  "scripts": {
+    "validate:links": "node scripts/validate-doc-links.js"
+  },
   "dependencies": {
     "pinia-plugin-persistedstate": "^4.3.0"
   }

@@ -1,7 +1,7 @@
 # 技术文档导航中心
 
 <div align="center">
-  <img src="assets/tech-docs.png" alt="Technical Documentation" width="200">
+  <em>项目配图待补充</em>
 </div>
 
 > 综合性技术文档资源库 - 各种工具、技术和平台的中文文档集合
@@ -48,7 +48,7 @@
 
 ### 前端开发
 
-- [React应用开发](docs\frontend\react\README.md) - React框架与生态系统
+- [React应用开发](docs/frontend/react/README.md) - React框架与生态系统
 - [Vue.js应用开发](docs/frontend/vue/README.md) - Vue.js技术栈与应用
 - [现代CSS技术](docs/frontend/css/README.md) - CSS3、Flexbox、Grid布局等
 - [响应式Web设计](docs/frontend/responsive-design/README.md) - 多设备界面适配技术
@@ -58,14 +58,14 @@
 
 - [Android开发指南](docs/mobile/android/README.md) - Android应用开发与架构
 - [iOS开发教程](docs/mobile/ios/README.md) - iOS应用设计与Swift开发全面指南
-- [Flutter跨平台开发](docs\mobile\flutter\README.md) - Flutter框架与应用
-- [React Native实战](docs\mobile\react-native\README.md)- 使用React开发原生移动应用
+- [Flutter跨平台开发](docs/mobile/flutter/README.md) - Flutter框架与应用
+- [React Native实战](docs/mobile/react-native/README.md) - 使用React开发原生移动应用
 - [移动应用测试](docs/mobile/testing.md) - 移动应用质量保证与自动化测试
 
 ### 云计算与架构
 
 - [AWS云服务](docs/cloud/aws/README.md) - Amazon Web Services使用指南
-- [Azure平台应用](docs\\cloud\\README.md) - Microsoft Azure服务与解决方案
+- [Azure平台应用](docs/cloud/azure/README.md) - Microsoft Azure服务与解决方案
 - [微服务架构](docs/cloud/microservices/README.md) - 微服务设计、实现、安全与监控
 - [无服务器架构](docs/cloud/serverless/README.md) - 无服务器应用开发与最佳实践
 - [DevOps实践指南](docs/cloud/devops/README.md) - 开发与运维协作流程
@@ -74,7 +74,7 @@
 
 - [Hadoop生态系统](docs/ai/hadoop/README.md) ✅ 已完成 - HDFS、MapReduce、Hive等
 - [Spark数据处理](docs/ai/spark/README.md) ✅ 已完成 - Spark框架与应用
-- 机器学习基础 [计划中] - 机器学习算法与模型
+- [机器学习基础](docs/ai/machine-learning/README.md) 🔄 进行中 - 机器学习算法与模型
 - 深度学习实战 [计划中] - 神经网络与深度学习应用
 - 数据可视化 [计划中] - 大数据可视化技术与工具
 
@@ -167,9 +167,16 @@ Java语言文档已完成核心技术栈的详细讲解，内容贯穿初级到�
 
 查看详情：[Java文档](docs/programming/java/README.md)
 
-### Python语言 🔄 进行中
+### Python语言 ✅ 已完成
 
-Python文档计划中。
+Python语言文档已完成一份覆盖入门、进阶与实践方向的系统指南，包括：
+- **基础与进阶**: 安装、快速入门、面向对象、高级特性
+- **生态与应用**: 标准库、第三方库、Web开发、数据处理
+- **工程实践**: 异步、多线程、测试调试、最佳实践与常见问题
+
+这份指南适合作为 Python 学习与日常开发的中文参考资料，从基础语法一直延伸到常见应用场景与工程化能力建设。
+
+查看详情：[Python文档](docs/programming/python/README.md)
 
 ### PHP语言 ✅ 已完成 (核心)
 
@@ -284,4 +291,7 @@ PostgreSQL关系数据库文档已全部完成，内容涵盖：
 ## 关于本项目
 
 本项目旨在创建一个综合性的中文技术文档资源库，涵盖各类技术领域。我们的目标是为中文技术社区提供高质量的学习资源和参考文档。
+
+
+
 

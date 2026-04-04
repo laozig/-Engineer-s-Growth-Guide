@@ -27,7 +27,7 @@
 - **构建工具: [Vite](https://vitejs.dev/)**
   - 提供闪电般的冷启动速度和即时的热模块更新（HMR），极大地提升了开发体验。
 
-- **路由管理: [Vue Router](https.router.vuejs.org/)**
+- **路由管理: [Vue Router](https://router.vuejs.org/)**
   - 官方路由库，用于实现任务列表按状态过滤的视图切换。
 
 - **状态管理: [Pinia](https://pinia.vuejs.org/)**

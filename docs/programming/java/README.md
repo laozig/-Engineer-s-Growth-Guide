@@ -18,14 +18,14 @@
 -   **[✅ 面向对象编程 (OOP)](./oop-basics.md)**: 类与对象、封装、继承、多态
 -   **[✅ 常用 API](./basics.md#常用-api)**: `String`, `Date`, `Math`
 
-### 2. [进阶提升](./advanced.md)
+### 2. 进阶提升
 -   **[✅ 集合框架](./collections.md)**: `List`, `Set`, `Map` 详解与源码分析
 -   **[✅ 异常处理](./exceptions.md)**: `try-catch-finally`, 自定义异常, 最佳实践
 -   **[✅ 泛型](./generics.md)**: 泛型类、方法、通配符
 -   **[✅ IO 流](./io.md)**: 字节流、字符流、NIO
 -   **[✅ 注解与反射](./reflection.md)**: 运行时获取类型信息
 
-### 3. [高级专题](./expert.md)
+### 3. 高级专题
 -   **[✅ 并发编程](./concurrency.md)**: 线程池, `JUC` (Locks, Atomics, Concurrent Collections), `volatile`, `synchronized`
 -   **[✅ JVM 虚拟机](./jvm.md)**: 内存模型 (JMM)、垃圾回收 (GC)、类加载机制、性能调优
 -   **[✅ Lambda 与 Stream API](./streams.md)**: 函数式编程、流式数据处理

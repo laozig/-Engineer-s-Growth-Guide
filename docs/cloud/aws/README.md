@@ -103,11 +103,11 @@
 
 ## 8. 认证准备
 
-- [AWS认证路径](certification/path.md) - AWS认证概览
-- [认证解决方案架构师](certification/solutions-architect.md) - Associate与Professional
-- [认证开发人员](certification/developer.md) - Associate级别
-- [认证SysOps管理员](certification/sysops.md) - Associate级别
-- [专业认证](certification/specialty.md) - 安全、数据分析、机器学习等
+- [AWS认证路径](../certification/path.md) - AWS认证概览
+- [认证解决方案架构师](../certification/solutions-architect.md) - Associate与Professional
+- [认证开发人员](../certification/developer.md) - Associate级别
+- [认证SysOps管理员](../certification/sysops.md) - Associate级别
+- [专业认证](../certification/specialty.md) - 安全、数据分析、机器学习等
 
 ## 学习路径建议
 

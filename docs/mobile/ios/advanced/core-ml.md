@@ -27,7 +27,7 @@ Core ML 的优势在于它能够在设备本地运行机器学习模型，无需
 
 Core ML 是 Apple 机器学习技术栈的基础层，它构建在底层技术（如 Metal 和 Accelerate）之上，并支持更高级的领域特定框架，如 Vision（用于图像分析）、Natural Language（用于文本处理）和 Speech（用于语音识别）。
 
-![Core ML 架构](../../../assets/programming/ios-coreml-architecture.png)
+> Core ML 架构示意图待补充。
 
 ### 支持的模型类型
 

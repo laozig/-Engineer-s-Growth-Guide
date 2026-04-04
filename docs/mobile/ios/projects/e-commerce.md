@@ -26,7 +26,7 @@
 
 ### 应用预览
 
-![应用预览](../../assets/ios/ecommerce-preview.png)
+> 电商应用预览图待补充。
 
 ## 技术栈
 

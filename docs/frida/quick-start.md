@@ -226,7 +226,7 @@ Java.perform(function() {
 - [基本使用](basic-usage.md) - 更详细的使用说明
 - [高级功能](advanced-features.md) - 高级Frida功能探索
 - [API参考](api-reference.md) - 完整的API文档
-- [示例代码](../examples/) - 各种场景的实用示例
+- [示例代码](examples/README.md) - 各种场景的实用示例
 
 ---
 

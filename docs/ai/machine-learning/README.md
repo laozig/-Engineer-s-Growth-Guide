@@ -11,46 +11,46 @@
 - [模型评估](./model-evaluation.md)
 
 ### 2. 监督学习
-- [线性回归](./supervised/linear-regression.md)
-- [逻辑回归](./supervised/logistic-regression.md)
-- [决策树](./supervised/decision-trees.md)
-- [随机森林](./supervised/random-forest.md)
-- [支持向量机](./supervised/svm.md)
-- [XGBoost](./supervised/xgboost.md)
+- [线性回归](../supervised/linear-regression.md)
+- [逻辑回归](../supervised/logistic-regression.md)
+- [决策树](../supervised/decision-trees.md)
+- [随机森林](../supervised/random-forest.md)
+- [支持向量机](../supervised/svm.md)
+- [XGBoost](../supervised/xgboost.md)
 
 ### 3. 无监督学习
-- [K-means聚类](./unsupervised/kmeans.md)
-- [层次聚类](./unsupervised/hierarchical-clustering.md)
-- [主成分分析](./unsupervised/pca.md)
-- [异常检测](./unsupervised/anomaly-detection.md)
+- [K-means聚类](../unsupervised/kmeans.md)
+- [层次聚类](../unsupervised/hierarchical-clustering.md)
+- [主成分分析](../unsupervised/pca.md)
+- 异常检测（计划中）
 
 ### 4. 实践项目
-- [客户分类](./projects/customer-segmentation.md)
-- [销售预测](./projects/sales-prediction.md)
-- [推荐系统](./projects/recommendation-system.md)
-- [图像分类](./projects/image-classification.md)
+- 客户分类（计划中）
+- 销售预测（计划中）
+- 推荐系统（计划中）
+- 图像分类（计划中）
 
 ### 5. 工具与框架
-- [Scikit-learn](./tools/scikit-learn.md)
-- [TensorFlow](./tools/tensorflow.md)
-- [PyTorch](./tools/pytorch.md)
-- [Keras](./tools/keras.md)
+- Scikit-learn（计划中）
+- TensorFlow（计划中）
+- PyTorch（计划中）
+- Keras（计划中）
 
 ## 学习路径
 
 ### 1. 入门阶段
 1. 阅读[机器学习简介](./introduction.md)了解基本概念
 2. 学习[数据预处理](./data-preprocessing.md)和[特征工程](./feature-engineering.md)
-3. 从简单的[线性回归](./supervised/linear-regression.md)开始实践
+3. 从简单的[线性回归](../supervised/linear-regression.md)开始实践
 
 ### 2. 进阶阶段
 1. 深入学习各种监督学习算法
-2. 尝试解决[客户分类](./projects/customer-segmentation.md)项目
-3. 学习使用[Scikit-learn](./tools/scikit-learn.md)框架
+2. 尝试解决客户分类项目（计划中）
+3. 学习使用 Scikit-learn 框架（计划中）
 
 ### 3. 高级阶段
 1. 研究复杂的集成学习方法
-2. 实现完整的[推荐系统](./projects/recommendation-system.md)
+2. 实现完整的推荐系统项目（计划中）
 3. 探索深度学习框架
 
 ## 最佳实践

@@ -2,48 +2,50 @@
 
 本目录包含了Frida的各种实用示例代码，适用于不同场景和平台。这些示例旨在帮助您快速上手和理解如何在实际项目中使用Frida。
 
+> 当前仓库已提供 `hello-world.js` 示例，其他条目作为后续计划中的示例清单保留。
+
 ## 示例列表
 
 ### 基础示例
 
 - [hello-world.js](hello-world.js) - 最基本的Frida脚本示例
-- [module-enumeration.js](module-enumeration.js) - 演示如何枚举和分析模块
-- [function-hooking.js](function-hooking.js) - 基本的函数Hook示例
+- `module-enumeration.js`（待补充） - 演示如何枚举和分析模块
+- `function-hooking.js`（待补充） - 基本的函数Hook示例
 
 ### Android平台
 
-- [android-basic.js](android/basic.js) - Android平台的基础Hook示例
-- [android-ssl-pinning.js](android/ssl-pinning.js) - 绕过Android SSL证书固定
-- [android-root-detection.js](android/root-detection.js) - 绕过root检测
-- [android-ui-interaction.js](android/ui-interaction.js) - 与Android UI元素交互
+- `android-basic.js`（待补充） - Android平台的基础Hook示例
+- `android-ssl-pinning.js`（待补充） - 绕过Android SSL证书固定
+- `android-root-detection.js`（待补充） - 绕过root检测
+- `android-ui-interaction.js`（待补充） - 与Android UI元素交互
 
 ### iOS平台
 
-- [ios-basic.js](ios/basic.js) - iOS平台的基础Hook示例
-- [ios-jailbreak-detection.js](ios/jailbreak-detection.js) - 绕过越狱检测
-- [ios-keychain-access.js](ios/keychain-access.js) - 监控和操作钥匙链
-- [ios-method-swizzling.js](ios/method-swizzling.js) - 方法替换示例
+- `ios-basic.js`（待补充） - iOS平台的基础Hook示例
+- `ios-jailbreak-detection.js`（待补充） - 绕过越狱检测
+- `ios-keychain-access.js`（待补充） - 监控和操作钥匙链
+- `ios-method-swizzling.js`（待补充） - 方法替换示例
 
 ### Windows平台
 
-- [windows-api-hooking.js](windows/api-hooking.js) - Windows API Hook示例
-- [windows-com-objects.js](windows/com-objects.js) - COM对象操作示例
-- [windows-dll-injection.js](windows/dll-injection.js) - DLL注入相关示例
+- `windows-api-hooking.js`（待补充） - Windows API Hook示例
+- `windows-com-objects.js`（待补充） - COM对象操作示例
+- `windows-dll-injection.js`（待补充） - DLL注入相关示例
 
 ### 高级技术
 
-- [memory-scanning.js](advanced/memory-scanning.js) - 内存扫描和修改示例
-- [stalker-tracing.js](advanced/stalker-tracing.js) - 使用Stalker进行执行流程跟踪
-- [native-callbacks.js](advanced/native-callbacks.js) - 创建和使用本地回调
-- [code-instrumentation.js](advanced/code-instrumentation.js) - 代码插桩技术
-- [remote-debugging.js](advanced/remote-debugging.js) - 远程调试技术
+- `memory-scanning.js`（待补充） - 内存扫描和修改示例
+- `stalker-tracing.js`（待补充） - 使用Stalker进行执行流程跟踪
+- `native-callbacks.js`（待补充） - 创建和使用本地回调
+- `code-instrumentation.js`（待补充） - 代码插桩技术
+- `remote-debugging.js`（待补充） - 远程调试技术
 
 ### 实用工具
 
-- [crypto-monitor.js](utils/crypto-monitor.js) - 监控加密操作
-- [network-monitor.js](utils/network-monitor.js) - 网络流量监控
-- [logger.js](utils/logger.js) - 通用日志工具
-- [persistence.js](utils/persistence.js) - 持久化Hook示例
+- `crypto-monitor.js`（待补充） - 监控加密操作
+- `network-monitor.js`（待补充） - 网络流量监控
+- `logger.js`（待补充） - 通用日志工具
+- `persistence.js`（待补充） - 持久化Hook示例
 
 ## 使用方法
 

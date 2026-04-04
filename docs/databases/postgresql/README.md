@@ -40,4 +40,4 @@
 
 ## 如何贡献
 
-欢迎您通过提交Pull Request来改进本指南。详情请参阅 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+欢迎您通过提交Pull Request来改进本指南。详情请参阅 [CONTRIBUTING.md](../../../CONTRIBUTING.md)。

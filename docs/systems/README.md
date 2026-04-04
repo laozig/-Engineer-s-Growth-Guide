@@ -4,11 +4,11 @@
 
 ## 目前包含的内容
 
-- [Linux系统管理](linux/README.md) [计划中] - Linux服务器配置与管理
-- [Docker容器技术](docker/README.md) [计划中] - 容器化应用开发与部署
-- [Kubernetes集群管理](kubernetes/README.md) [计划中] - 容器编排与集群管理
-- [Windows系统管理](windows/README.md) [计划中] - Windows服务器与工作站配置
-- [网络配置与管理](networking/README.md) [计划中] - 企业网络规划与实施
+- [Linux系统管理](linux/README.md) ✅ 已完成 - Linux服务器配置与管理
+- [Docker容器技术](../docker/README.md) ✅ 已完成 - 容器化应用开发与部署
+- [Kubernetes集群管理](../k8s/README.md) ✅ 已完成 - 容器编排与集群管理
+- [Windows系统管理](windows/README.md) ✅ 已完成 - Windows服务器与工作站配置
+- [网络配置与管理](../networking/README.md) ✅ 已完成 - 企业网络规划与实施
 
 ## 计划添加的内容
 

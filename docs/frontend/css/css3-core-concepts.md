@@ -105,4 +105,4 @@ CSS3 引入了 ox-sizing 属性，允许我们改变盒子模型的计算方式
   }
   `
 
-掌握了这些核心概念，你就为学习更高级的 CSS 技术（如 Flexbox 和 Grid）打下了坚实的基础。下一章，我们将学习 **[背景、边框与阴影](backgrounds-borders-shadows.md)**。
+掌握了这些核心概念，你就为学习更高级的 CSS 技术（如 Flexbox 和 Grid）打下了坚实的基础。下一章，我们将学习 **[背景、边框与阴影](advanced-backgrounds-borders.md)**。

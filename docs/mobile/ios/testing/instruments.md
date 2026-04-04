@@ -79,7 +79,7 @@ Instruments 适用于多种开发场景：
 
 Instruments 界面主要分为以下几个部分：
 
-![Instruments 界面概览](instruments_interface.png)
+> Instruments 界面示意图待补充。
 
 1. **工具栏**：包含记录控制、标记按钮和视图选项
 2. **工具选择栏**：显示当前使用的 Instruments 工具集

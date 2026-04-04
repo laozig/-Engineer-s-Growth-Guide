@@ -70,7 +70,7 @@ Java.perform(function() {
 
 ## 许可证
 
-Frida在[修改后的BSD许可证](LICENSE)下发布。
+Frida在[修改后的BSD许可证](../../LICENSE)下发布。
 
 ---
 

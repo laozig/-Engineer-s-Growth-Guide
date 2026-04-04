@@ -9,10 +9,10 @@
   - [HDFS](hadoop/hdfs.md) - Hadoop分布式文件系统详解
   - [MapReduce](hadoop/mapreduce.md) - 分布式计算框架原理与实践
   - [Hive](hadoop/hive.md) - 数据仓库工具与SQL查询引擎
-- [Spark数据处理](spark/README.md) [计划中] - Spark框架与应用
-- [机器学习基础](machine-learning/README.md) [计划中] - 机器学习算法与模型
-- [深度学习实战](deep-learning/README.md) [计划中] - 神经网络与深度学习应用
-- [数据可视化](data-viz/README.md) [计划中] - 大数据可视化技术与工具
+- [Spark数据处理](spark/README.md) ✅ 已完成 - Spark框架与应用
+- [机器学习基础](machine-learning/README.md) 🔄 进行中 - 机器学习算法与模型
+- 深度学习实战 [计划中] - 神经网络与深度学习应用
+- 数据可视化 [计划中] - 大数据可视化技术与工具
 
 ## 计划添加的内容
 

@@ -7,8 +7,8 @@
 - [MySQL数据库指南](mysql/README.md) - MySQL配置、优化与管理
 - [Redis高性能缓存](redis/README.md) - Redis原理与实践
 - [MongoDB文档数据库](mongodb/README.md) - MongoDB应用与最佳实践
-- [PostgreSQL关系数据库](postgresql/README.md) [计划中] - PostgreSQL高级特性与应用
-- [分布式存储系统](distributed/README.md) [计划中] - 大规模数据存储解决方案
+- [PostgreSQL关系数据库](postgresql/README.md) ✅ 已完成 - PostgreSQL高级特性与应用
+- [分布式存储系统](../storage/README.md) ✅ 已完成 - 大规模数据存储解决方案
 
 ## 计划添加的内容
 
