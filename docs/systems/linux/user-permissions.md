@@ -379,3 +379,87 @@ sudo usermod -aG shared_group user2
 - [Linux 权限管理详解](https://www.linuxfoundation.org/blog/blog/classic-sysadmin-understanding-linux-file-permissions)
 - [Linux 用户和组管理指南](https://www.redhat.com/sysadmin/linux-user-group-management)
 - [sudo 官方文档](https://www.sudo.ws/docs/man/sudoers.man/) 
+
+## 用户权限管理实战建议
+
+### 1. 新增运维用户的推荐流程
+
+```bash
+# 创建用户
+sudo useradd -m -s /bin/bash opsuser
+
+# 设置密码
+sudo passwd opsuser
+
+# 添加到 sudo 组（Debian/Ubuntu）
+sudo usermod -aG sudo opsuser
+
+# 验证权限
+su - opsuser
+sudo -l
+```
+
+### 2. 检查危险权限文件
+
+```bash
+# 查找 SUID 文件
+find / -perm -4000 -type f 2>/dev/null
+
+# 查找 SGID 文件
+find / -perm -2000 -type f 2>/dev/null
+
+# 查找可写目录
+find / -type d -perm -0002 2>/dev/null
+```
+
+### 3. 检查重要文件权限
+
+```bash
+ls -l /etc/passwd
+ls -l /etc/shadow
+ls -l ~/.ssh/
+ls -l ~/.ssh/authorized_keys
+```
+
+通常建议：
+
+- 私钥：`600`
+- `~/.ssh` 目录：`700`
+- `authorized_keys`：`600`
+
+## 最小权限原则的落地方式
+
+最小权限原则不是一句口号，而是需要在日常管理中落实：
+
+- 不给普通用户直接 root shell
+- 不滥用 `NOPASSWD: ALL`
+- 共享目录通过组和 SGID 控制，而不是简单粗暴给 `777`
+- 按角色划分组，例如 `devops`、`dba`、`audit`
+
+## 常见错误示例
+
+### 错误 1：给整个目录 `777`
+
+```bash
+chmod -R 777 /var/www/app
+```
+
+这通常意味着：任何用户都能修改甚至删除该目录下内容，风险极高。
+
+### 错误 2：随意给用户免密 sudo
+
+```text
+username ALL=(ALL) NOPASSWD: ALL
+```
+
+除非是自动化场景且已经明确限制命令范围，否则不建议这样配置。
+
+### 错误 3：忽略新建文件默认权限
+
+如果 `umask` 过于宽松，就会导致新文件默认权限过大，因此建议检查：
+
+```bash
+umask
+```
+
+服务账户、共享目录和自动化脚本环境中尤其要关注这一点。

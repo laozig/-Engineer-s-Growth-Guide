@@ -155,3 +155,120 @@ AppArmor 的日志通常也记录在系统审计日志中，可以通过 `journa
 - **防火墙** 控制网络层面的访问。
 - **SELinux/AppArmor** 控制进程层面的访问，即使网络流量被允许进入，它们也能限制一个被攻破的服务所能造成的损害。
 - 将两者结合使用，可以构建一个深度防御的、更安全的 Linux 系统。 
+
+## 3. SSH 基础加固
+
+很多 Linux 主机首先暴露给外部网络的就是 SSH，因此 SSH 加固是最常见、也最必要的第一步。
+
+### 常见 SSH 加固项
+
+- 禁止 root 直接远程登录
+- 优先使用密钥认证，禁用弱密码登录
+- 仅允许特定用户或用户组登录
+- 修改默认端口只能降低噪音，**不能替代真正的安全措施**
+- 配合防火墙限制来源 IP
+
+### `sshd_config` 示例
+
+通常配置文件位于 `/etc/ssh/sshd_config`：
+
+```text
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AllowUsers admin ops
+MaxAuthTries 3
+ClientAliveInterval 300
+ClientAliveCountMax 2
+```
+
+修改后建议先检查语法：
+
+```bash
+sudo sshd -t
+sudo systemctl reload sshd
+```
+
+## 4. 账户与权限安全
+
+系统安全不只是“挡住外部攻击”，也包括防止内部误操作和权限滥用。
+
+### 基本原则
+
+- **最小权限原则**：用户只获得完成工作所需的最小权限。
+- **避免长期使用 root**：日常管理优先使用 `sudo`。
+- **定期清理无效账户**：离职账号、过期测试账号要及时禁用。
+- **为关键目录设置合适权限**：避免将敏感目录设为 `777`。
+
+### 常用命令
+
+```bash
+# 查看 sudo 权限组
+getent group sudo
+
+# 查看文件权限
+ls -l /etc/shadow
+
+# 修改文件所有者
+sudo chown root:root important.conf
+
+# 修改权限
+sudo chmod 640 important.conf
+
+# 查看当前 umask
+umask
+```
+
+## 5. 登录审计与安全排查
+
+当你怀疑主机存在异常登录或暴力破解行为时，日志是第一手依据。
+
+### 常见检查命令
+
+```bash
+# 最近成功登录记录
+last
+
+# 最近失败登录记录
+lastb
+
+# 查看 auth 日志（Debian/Ubuntu）
+sudo grep "Failed password" /var/log/auth.log
+
+# 使用 systemd 日志查看 ssh 相关事件
+sudo journalctl -u ssh -b
+sudo journalctl -u sshd -b
+```
+
+### 重点关注的异常信号
+
+- 同一 IP 高频尝试登录
+- 短时间内大量失败密码记录
+- 非工作时间出现异常 root/sudo 操作
+- 新增了未知公钥、定时任务或可疑系统服务
+
+## 6. 基础主机加固清单
+
+可以把下面这份清单作为新主机初始化后的第一轮安全检查：
+
+- 更新系统补丁与软件包
+- 配置时间同步服务
+- 启用防火墙并仅开放必要端口
+- 关闭不必要的服务
+- 配置 SSH 密钥登录与 root 禁止直登
+- 检查密码策略与 sudo 权限
+- 启用 SELinux/AppArmor
+- 配置日志保留与审计策略
+- 对关键配置文件做备份
+- 定期检查开放端口与异常进程
+
+## 7. 进阶建议
+
+当你掌握了基础安全后，可以进一步关注：
+
+- `fail2ban`：根据日志自动封禁暴力破解来源
+- `auditd`：审计关键系统调用与配置变更
+- 漏洞扫描与基线检查工具
+- 容器与云主机环境中的安全策略
+
+安全不是一次性配置完成，而是**持续更新、持续审计、持续最小化暴露面**的过程。

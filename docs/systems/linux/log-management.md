@@ -135,3 +135,68 @@ mail.*                                                  -/var/log/maillog
 - `/var/log/nginx/`, `/var/log/httpd/`: Web 服务器日志。
 
 熟练地查看和分析日志是系统管理员排查问题的核心能力。了解 `journalctl`, `rsyslog` 和 `logrotate` 的协同工作方式，将使你能够有效地管理任何 Linux 系统的日志。 
+
+## 日志排障实战
+
+### 1. 服务启动失败时看什么日志
+
+```bash
+systemctl status nginx
+journalctl -u nginx -b
+```
+
+如果是 SSH、数据库、Docker 等服务，同样把服务名替换掉即可。
+
+### 2. 查找最近 100 条错误日志
+
+```bash
+sudo journalctl -p err -n 100
+```
+
+### 3. 实时跟踪服务日志
+
+```bash
+sudo journalctl -u nginx -f
+```
+
+这相当于在 systemd 日志体系里做 `tail -f`。
+
+### 4. 查找登录失败记录
+
+```bash
+sudo grep "Failed password" /var/log/auth.log
+sudo journalctl -u ssh -b | grep "Failed"
+```
+
+## 日志轮转设计建议
+
+日志管理的核心不是“看日志”，而是确保：
+
+- 日志不会把磁盘写满
+- 旧日志能追溯
+- 出问题时能快速定位
+
+### 典型策略
+
+- 高频业务日志：按天轮转
+- 大型访问日志：按大小 + 时间双条件轮转
+- 安全日志：保留更久并做好访问控制
+- 调试日志：生产环境不要长期保持 debug 级别
+
+## 常见日志文件速查
+
+| 文件/来源 | 作用 |
+|-----------|------|
+| `/var/log/syslog` | 综合系统日志（Debian/Ubuntu 常见） |
+| `/var/log/messages` | 综合系统日志（RHEL/CentOS 常见） |
+| `/var/log/auth.log` | 登录、认证、sudo 相关日志 |
+| `/var/log/secure` | 认证安全日志（RHEL 系） |
+| `/var/log/kern.log` | 内核日志 |
+| `journalctl -u <service>` | 某个 systemd 服务日志 |
+
+## 最佳实践
+
+- 日志排障优先确认“时间点 + 服务名 + 错误级别”。
+- 在生产环境中，先看最近日志，再看历史归档日志。
+- 修改日志策略时，确认磁盘容量、保留周期和审计要求。
+- 对外暴露服务建议单独保存访问日志和错误日志，便于分析。

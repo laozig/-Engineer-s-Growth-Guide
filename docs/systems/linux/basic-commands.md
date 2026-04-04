@@ -191,4 +191,124 @@ tail -n 50 /var/log/syslog
 tail -f /var/log/syslog
 ```
 
-通过组合使用这些基本命令，你已经可以开始在 Linux 系统中进行探索和基本的文件操作了。 
+## 文本搜索与统计
+
+在日常运维中，仅仅“查看文件”是不够的，更多时候你需要从大量文本中快速找到关键信息。
+
+### 1. `grep` - 文本搜索
+
+`grep` 用于在文件中按关键词、正则表达式查找内容。
+
+```bash
+# 在日志中搜索 error 关键字
+grep error /var/log/syslog
+
+# 忽略大小写搜索
+grep -i warning app.log
+
+# 显示匹配行号
+grep -n sshd /etc/services
+
+# 递归搜索目录中的所有文件
+grep -R "listen 80" /etc/nginx/
+```
+
+### 2. `wc` - 统计行数/单词数/字节数
+
+```bash
+# 统计文件总行数
+wc -l access.log
+
+# 统计单词数和字节数
+wc README.md
+```
+
+### 3. `sort` / `uniq` - 排序与去重
+
+```bash
+# 排序后去重
+sort users.txt | uniq
+
+# 统计重复次数
+sort access_ip.txt | uniq -c | sort -nr
+```
+
+## 重定向与管道
+
+Linux 命令强大的关键在于：**可以把一个命令的输出，交给另一个命令继续处理。**
+
+### 1. 输出重定向
+
+```bash
+# 覆盖写入文件
+echo "hello" > hello.txt
+
+# 追加写入文件
+echo "world" >> hello.txt
+```
+
+### 2. 输入重定向
+
+```bash
+# 将文件内容作为命令输入
+wc -l < hello.txt
+```
+
+### 3. 管道 `|`
+
+```bash
+# 查找 ssh 相关进程
+ps aux | grep ssh
+
+# 查看监听端口中包含 80 的条目
+ss -tunlp | grep 80
+
+# 统计日志中某 IP 出现次数
+grep "192.168.1.10" access.log | wc -l
+```
+
+## 压缩与归档
+
+在 Linux 中，归档和压缩经常一起出现：
+
+- **tar**：负责把多个文件打包成一个归档文件
+- **gzip / xz / bzip2**：负责压缩
+
+```bash
+# 将目录打包并 gzip 压缩
+tar -czf backup.tar.gz /etc/nginx/
+
+# 解压 .tar.gz 文件
+tar -xzf backup.tar.gz
+
+# 查看归档内容但不解压
+tar -tzf backup.tar.gz
+```
+
+## 实战命令组合示例
+
+### 1. 查看最近登录失败记录
+
+```bash
+grep "Failed password" /var/log/auth.log | tail -n 20
+```
+
+### 2. 查找占用空间最大的目录
+
+```bash
+du -sh /var/* | sort -hr | head -n 10
+```
+
+### 3. 查看系统中最耗 CPU 的进程
+
+```bash
+ps aux --sort=-%cpu | head
+```
+
+### 4. 查找大文件
+
+```bash
+find /var -type f -size +100M
+```
+
+通过组合使用这些基本命令，你已经可以开始在 Linux 系统中进行探索和基本的文件操作了。接下来建议继续强化：**搜索、统计、重定向、管道、归档** 这五类能力，因为它们会在几乎所有实际运维场景中反复出现。

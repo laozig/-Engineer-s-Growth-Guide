@@ -387,6 +387,127 @@ fi
 7. **防止常见错误**：使用 `set -e`, `set -u` 和 `set -o pipefail`
 8. **安全删除**：使用 `rm -i` 或确认提示，防止意外删除
 
+## 实战写脚本的推荐模板
+
+对于运维脚本，建议从一个稳定模板开始，而不是每次都“从零拼起来”。
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  echo "用法: $0 <source_dir> <target_dir>"
+}
+
+log() {
+  echo "[$(date '+%F %T')] $*"
+}
+
+main() {
+  if [ $# -ne 2 ]; then
+    usage
+    exit 1
+  fi
+
+  local src="$1"
+  local dst="$2"
+
+  log "开始处理: $src -> $dst"
+  mkdir -p "$dst"
+  cp -r "$src" "$dst"
+  log "处理完成"
+}
+
+main "$@"
+```
+
+这个模板的好处：
+
+- 开头就启用严格模式，减少隐藏错误。
+- 把参数校验、日志、主逻辑拆开，结构清晰。
+- 使用 `main "$@"`，更接近正式程序的组织方式。
+
+## 常见运维脚本场景
+
+### 1. 日志清理脚本
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+find /var/log -type f -name "*.log" -mtime +7 -print
+```
+
+如果你要真正删除，建议先把 `-print` 跑一遍确认结果，再改成：
+
+```bash
+find /var/log -type f -name "*.log" -mtime +7 -delete
+```
+
+### 2. 批量检查主机连通性
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+for host in 192.168.1.1 192.168.1.10 8.8.8.8; do
+  if ping -c 1 -W 1 "$host" >/dev/null 2>&1; then
+    echo "$host online"
+  else
+    echo "$host offline"
+  fi
+done
+```
+
+### 3. 服务状态巡检
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+services=(nginx sshd docker)
+
+for svc in "${services[@]}"; do
+  if systemctl is-active --quiet "$svc"; then
+    echo "$svc is running"
+  else
+    echo "$svc is NOT running"
+  fi
+done
+```
+
+## 调试与排错思路
+
+当脚本运行结果不符合预期时，建议按这个顺序排查：
+
+1. **先检查语法**
+   ```bash
+   bash -n myscript.sh
+   ```
+2. **再打开执行跟踪**
+   ```bash
+   bash -x myscript.sh
+   ```
+3. **为关键变量打印日志**
+4. **先在测试目录运行，再上生产路径**
+
+## Shell 脚本编写误区
+
+- 不给变量加引号，导致空格路径出错。
+- 直接用 `rm -rf "$dir"/*`，没有做参数校验。
+- 把大量复杂逻辑都堆在主流程里，不拆函数。
+- 没有处理命令失败后的退出逻辑。
+- 在 root 权限下先写脚本再测试，风险很高。
+
+## 建议掌握的进阶方向
+
+当你掌握了 Bash 基础后，可以继续学习：
+
+- `cron` 与定时任务调度
+- `awk` / `sed` / `xargs` 的组合用法
+- Shell 与 `systemd`、日志系统、网络命令结合
+- 何时该继续用 Shell，何时该切换到 Python
+
 ## 参考资源
 
 - [GNU Bash 手册](https://www.gnu.org/software/bash/manual/)

@@ -149,3 +149,120 @@ kill -SIGKILL 1234
   - 按 `Ctrl+b` 然后按 `d` 来脱离会话。
   - `tmux ls`: 列出所有会话。
   - `tmux attach -t my_session`: 重新连接到会话。 
+
+## 进程排障常用组合
+
+真正的运维工作里，进程管理通常不是单独使用某一个命令，而是多条命令结合起来分析问题。
+
+### 1. 查找最耗 CPU 的进程
+
+```bash
+ps aux --sort=-%cpu | head
+```
+
+### 2. 查找最耗内存的进程
+
+```bash
+ps aux --sort=-%mem | head
+```
+
+### 3. 查看某个进程的完整层级关系
+
+```bash
+ps -ef --forest | grep nginx
+```
+
+### 4. 查看进程打开了哪些文件/端口
+
+```bash
+sudo lsof -p 1234
+sudo lsof -i :80
+```
+
+### 5. 查看某服务是否真的在监听
+
+```bash
+sudo ss -tunlp | grep 22
+sudo ss -tunlp | grep nginx
+```
+
+## 常见信号的使用建议
+
+不同场景下，不要一上来就 `kill -9`。建议遵循“先温和、后强制”的原则：
+
+1. **优先 `SIGTERM`**：让程序自己做清理和收尾。
+2. **确认是否还存在**：如果程序无响应，再考虑升级信号。
+3. **最后才用 `SIGKILL`**：因为它不会给程序释放资源的机会。
+
+```bash
+# 第一步：正常终止
+kill 1234
+
+# 第二步：确认是否还在
+ps -p 1234
+
+# 第三步：确实卡死再强制终止
+kill -9 1234
+```
+
+## systemd 环境中的进程管理思路
+
+在现代 Linux 系统中，很多关键进程背后其实是由 `systemd` 管理的服务。与其直接 kill 进程，很多时候更推荐管理服务本身。
+
+```bash
+# 查看服务状态
+systemctl status nginx
+
+# 停止 / 启动 / 重启服务
+sudo systemctl stop nginx
+sudo systemctl start nginx
+sudo systemctl restart nginx
+
+# 重新加载配置（若服务支持）
+sudo systemctl reload nginx
+```
+
+### 为什么优先用 `systemctl`
+
+- 服务会有统一的日志与状态输出
+- 可以看到主进程、子进程、退出码
+- systemd 会按照服务定义自动拉起、重启或限制行为
+
+## 实战场景示例
+
+### 场景 1：某服务启动失败
+
+排查顺序建议：
+
+```bash
+systemctl status myservice
+journalctl -u myservice -b
+ps -ef | grep myservice
+ss -tunlp | grep 端口号
+```
+
+### 场景 2：服务器变慢，怀疑某进程异常
+
+```bash
+uptime
+top
+ps aux --sort=-%cpu | head
+ps aux --sort=-%mem | head
+```
+
+### 场景 3：SSH 断线后让任务继续跑
+
+```bash
+tmux new -s backup
+./backup.sh
+# Ctrl+b 然后 d 脱离
+
+tmux attach -t backup
+```
+
+## 最佳实践
+
+- 优先使用 `systemctl` 管理服务型进程。
+- 终止进程时优先使用 `SIGTERM`，谨慎使用 `SIGKILL`。
+- 对于长期任务，优先使用 `tmux` 或 `screen`，而不是裸跑在 SSH 会话里。
+- 排障时同时关注：**CPU、内存、端口、日志、父子进程关系**。

@@ -135,3 +135,105 @@ systemctl list-units
   ```
 
 通过组合使用 `systemctl` 和 `journalctl`，你可以有效地管理和诊断现代 Linux 系统上的几乎所有后台服务。 
+
+## 常见服务管理实战
+
+### 1. 部署新服务后的标准检查流程
+
+当你刚安装完一个服务（例如 nginx、docker、mariadb）后，建议按固定顺序检查：
+
+```bash
+sudo systemctl enable nginx
+sudo systemctl start nginx
+systemctl status nginx
+sudo ss -tunlp | grep nginx
+curl -I http://127.0.0.1
+```
+
+这个顺序能快速确认：
+
+- 服务是否设置为开机自启
+- 服务是否真的成功启动
+- 进程是否在监听对应端口
+- 本机访问是否正常
+
+### 2. 服务启动失败时的排查顺序
+
+```bash
+systemctl status myservice
+journalctl -u myservice -b
+sudo systemctl cat myservice
+sudo ss -tunlp
+```
+
+重点关注：
+
+- 配置文件语法错误
+- 端口冲突
+- 权限不足
+- 依赖服务未启动
+- 路径写错或环境变量缺失
+
+## `systemctl` 高频命令速查
+
+```bash
+# 查看失败的服务
+systemctl --failed
+
+# 重新加载 systemd 配置
+sudo systemctl daemon-reload
+
+# 禁止服务启动（包含手动启动）
+sudo systemctl mask myservice
+
+# 取消 mask
+sudo systemctl unmask myservice
+```
+
+### `disable` 与 `mask` 的区别
+
+- `disable`：取消开机自启，但仍然可以手动启动。
+- `mask`：彻底禁止启动，常用于明确不希望该服务被使用的场景。
+
+## systemd Unit 文件基础
+
+服务配置文件通常长这样：
+
+```ini
+[Unit]
+Description=My App Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/myapp
+Restart=on-failure
+User=appuser
+WorkingDirectory=/opt/myapp
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### 常见字段解释
+
+- `After=`：表示该服务在什么之后启动。
+- `ExecStart=`：真正执行的命令。
+- `Restart=`：异常退出后的重启策略。
+- `User=`：以哪个用户身份运行。
+- `WorkingDirectory=`：工作目录。
+- `WantedBy=`：启用服务时会挂到哪个 target。
+
+修改 Unit 文件后通常需要：
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart myservice
+```
+
+## 最佳实践
+
+- 对服务问题优先看 `systemctl status` 和 `journalctl -u`。
+- 修改服务配置后先校验配置，再重启服务。
+- 为自定义服务设置明确的 `User=`，不要默认用 root 运行。
+- 对重要服务开启合适的 `Restart=` 策略，但不要用它掩盖程序本身的缺陷。

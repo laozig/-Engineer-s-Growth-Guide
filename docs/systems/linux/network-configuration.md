@@ -138,7 +138,7 @@ sudo netstat -tunlp
 
 - **查看设备状态**: `nmcli device status`
 - **查看所有连接**: `nmcli connection show`
-- **启用/禁用连接**: `nmoli connection up/down <connection_name>`
+- **启用/禁用连接**: `nmcli connection up/down <connection_name>`
 
 ### 2. `systemd-networkd` (`networkctl`)
 `systemd-networkd` 是一个轻量级的网络管理服务，常见于服务器和嵌入式系统。`networkctl` 是其命令行工具。
@@ -147,3 +147,139 @@ sudo netstat -tunlp
 - **重新加载配置**: `sudo networkctl reload`
 
 手动编辑 `/etc/network/interfaces` (Debian/Ubuntu) 或 `/etc/sysconfig/network-scripts/` (Red Hat/CentOS) 下的配置文件正在变得越来越少见，但了解其基本结构仍然有益，尤其是在没有高级管理工具的旧系统或最小化安装环境中。 
+
+## 常见配置实战
+
+仅仅“看懂命令”还不够，网络管理更重要的是能完成实际配置。下面给出几个高频场景。
+
+### 1. 使用 `nmcli` 配置静态 IP
+
+适用于多数使用 NetworkManager 的桌面版或服务器版系统。
+
+```bash
+# 查看连接名称
+nmcli connection show
+
+# 为指定连接配置静态地址、网关和 DNS
+sudo nmcli connection modify "Wired connection 1" \
+  ipv4.addresses 192.168.1.50/24 \
+  ipv4.gateway 192.168.1.1 \
+  ipv4.dns "223.5.5.5 8.8.8.8" \
+  ipv4.method manual
+
+# 重新激活连接
+sudo nmcli connection down "Wired connection 1"
+sudo nmcli connection up "Wired connection 1"
+```
+
+### 2. 使用 Netplan 配置静态 IP（Ubuntu Server 常见）
+
+Ubuntu Server 新版本常使用 Netplan 作为网络配置入口。
+
+```yaml
+# /etc/netplan/01-netcfg.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses:
+        - 192.168.1.50/24
+      routes:
+        - to: default
+          via: 192.168.1.1
+      nameservers:
+        addresses: [223.5.5.5, 8.8.8.8]
+```
+
+应用配置：
+
+```bash
+sudo netplan try
+sudo netplan apply
+```
+
+### 3. 临时添加 IP 地址与路由
+
+适合排障、临时验证或演练场景。
+
+```bash
+# 临时为网卡添加一个地址
+sudo ip addr add 192.168.1.200/24 dev eth0
+
+# 临时添加默认路由
+sudo ip route add default via 192.168.1.1
+
+# 删除临时地址
+sudo ip addr del 192.168.1.200/24 dev eth0
+```
+
+> 通过 `ip` 命令做的改动在系统重启后通常不会保留。
+
+## 常见排障流程
+
+遇到“机器上不了网”时，可以按下面顺序排查：
+
+1. **检查网卡是否存在且已启用**
+   ```bash
+   ip a
+   ```
+2. **检查默认路由是否存在**
+   ```bash
+   ip r
+   ```
+3. **先 ping 本机回环，再 ping 网关，再 ping 公网 IP**
+   ```bash
+   ping -c 2 127.0.0.1
+   ping -c 2 192.168.1.1
+   ping -c 2 8.8.8.8
+   ```
+4. **如果能 ping 通公网 IP，但域名不通，优先排查 DNS**
+   ```bash
+   dig github.com
+   cat /etc/resolv.conf
+   ```
+5. **检查本机服务是否监听在正确端口**
+   ```bash
+   sudo ss -tunlp
+   ```
+6. **最后检查防火墙和网络管理服务日志**
+   ```bash
+   sudo journalctl -u NetworkManager -b
+   sudo journalctl -u systemd-networkd -b
+   ```
+
+## 常用排障命令组合
+
+### 1. 测试 HTTP/HTTPS 连通性
+
+```bash
+curl -I https://example.com
+```
+
+### 2. 测试某端口能否建立连接
+
+```bash
+nc -zv 192.168.1.10 22
+```
+
+### 3. 查看 DNS 查询过程
+
+```bash
+dig +trace example.com
+```
+
+### 4. 抓取指定端口的数据包
+
+```bash
+sudo tcpdump -i eth0 port 53
+sudo tcpdump -i eth0 port 80
+```
+
+## 实战建议
+
+- 桌面环境优先熟悉 `nmcli` 和图形网络管理工具。
+- 服务器环境重点掌握 `ip`、`ss`、`ping`、`dig`、`journalctl`。
+- 每次修改网络配置前，先保留原配置副本，避免远程机器失联。
+- 对生产服务器进行网络变更时，尽量使用带回滚机制的方式，例如 `netplan try`。
